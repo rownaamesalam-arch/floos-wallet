@@ -1,12 +1,50 @@
+
 # floos-wallet
 
 ## Problem
 Building the foundation of an electronic wallet backend API.
 
 ## Decision
-Using TypeScript from the beginning to catch type-related errors early and maintain a safer codebase.
+Using TypeScript from the beginning with strict mode enabled to catch type-related errors early and maintain a safer codebase.
 
-## Evidence
-- Express server running on port 3000.
-- GET /health returns HTTP 200.
-- Screenshot: health-check.png
+## How to Run
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Build the TypeScript code:
+
+```bash
+npm run build
+```
+
+Start the server:
+
+```bash
+npm start
+```
+
+The server runs on:
+
+http://localhost:3000
+
+## Health Check
+
+Request:
+
+```bash
+curl http://localhost:3000/health
+```
+
+Expected response:
+
+```json
+{
+  "status": "ok"
+}
+```
+
+Expected HTTP Status: `200 OK`

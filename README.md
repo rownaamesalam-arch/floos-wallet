@@ -4,102 +4,75 @@
 
 Building the foundation of an electronic wallet backend API.
 
-## Decision
+## Decisions
 
-Using integer-based monetary values (minor units) for financial calculations to avoid floating-point precision errors.
+Money is stored as integer minor units, never as a float. A balance of 10.50 EGP is stored as 1050, because floating-point arithmetic loses precision on money.
 
-Using TypeScript with strict mode enabled to catch type-related errors early and maintain a safer codebase.
+The application is written in TypeScript with strict mode enabled, so type errors are caught at build time.
 
 ## Project Structure
 
-The application is separated into two main responsibilities:
+- app.ts: configures the Express application, middleware and routes.
+- server.ts: starts the HTTP server and listens on port 3000.
 
-- `app.ts`: Configures the Express application, middleware, and routes.
-- `server.ts`: Starts the HTTP server and listens on port 3000.
-
-This separation allows automated tests to import the application without starting the server.
+This separation lets automated tests import the application without starting the server.
 
 ## How to Run
 
-Install dependencies:
-
-```bash
 npm install
-```
-
-Build the TypeScript code:
-
-```bash
 npm run build
-```
-
-Start the server:
-
-```bash
 npm start
-```
 
-The server runs on:
-
-http://localhost:3000
+The server runs on http://localhost:3000
 
 ## Health Check
 
-Request:
-
-```bash
 curl http://localhost:3000/health
-```
 
-Expected response:
+200 OK
 
-```json
 {
   "status": "ok"
 }
-```
-
-Expected HTTP Status: `200 OK`
 
 ## Wallet API
 
 ### Create Wallet
 
-**Endpoint:**
+POST /wallets
 
-`POST /wallets`
+Request body:
 
-**Description:**
-
-Creates a new wallet using the provided currency.
-
-**Request Body:**
-
-```json
 {
   "currency": "EGP"
 }
-```
 
-**Expected Responses:**
+201 Created
 
-- `201 Created`: Wallet created successfully.
-- `400 Bad Request`: Invalid request or unsupported currency.
+{
+  "message": "created wallet successfully",
+  "data": {
+    "id": "f98c97e6-b9c2-4403-9628-2844bc8aa6d4",
+    "currency": "EGP",
+    "balance": 0
+  }
+}
+
+400 Bad Request, with a consistent body of {"message": "..."}:
+
+- request body is required
+- currency required
+- currency must be string
+- unsupported currency
+
+Supported currencies: EGP, USD.
 
 ## Testing
 
-Run automated tests using Vitest:
-
-```bash
 npm test
-```
 
-The tests use Supertest to verify the wallet API.
+The tests use Vitest and Supertest and run against the app without starting the HTTP server.
 
-### Wallet Tests
-
-- Successfully create a wallet using a valid currency.
-- Reject wallet creation when an invalid currency is provided.
-- Verify that no wallet is added when the request is rejected.
-
-The application is tested without starting the HTTP server.
+- Creating a wallet with a valid currency returns 201 with an id.
+- Creating a wallet with an unsupported currency returns 400.
+- No wallet is added when the request is rejected.

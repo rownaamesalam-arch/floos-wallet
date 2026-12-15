@@ -4,7 +4,7 @@ import { createwallet } from "./wallet.service.js";
 export const walletcontroller = async(req:Request,res:Response)=>{
      if(!req.body){
         return res.status(400).json({
-            message:"reqest body is required"
+            message:"request body is required"
         })
      }
     const {currency} =req.body
@@ -15,7 +15,7 @@ export const walletcontroller = async(req:Request,res:Response)=>{
         })
     }
     if(typeof currency !== "string"){
-        return res.status(400).jsonp({
+        return res.status(400).json({
             message:"currency must be string"
         })
     }

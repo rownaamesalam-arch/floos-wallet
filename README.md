@@ -6,7 +6,9 @@ Building the foundation of an electronic wallet backend API.
 
 ## Decision
 
-Using TypeScript from the beginning with strict mode enabled to catch type-related errors early and maintain a safer codebase.
+Using integer-based monetary values (minor units) for financial calculations to avoid floating-point precision errors.
+
+Using TypeScript with strict mode enabled to catch type-related errors early and maintain a safer codebase.
 
 ## Project Structure
 
@@ -58,6 +60,31 @@ Expected response:
 ```
 
 Expected HTTP Status: `200 OK`
+
+## Wallet API
+
+### Create Wallet
+
+**Endpoint:**
+
+`POST /wallets`
+
+**Description:**
+
+Creates a new wallet using the provided currency.
+
+**Request Body:**
+
+```json
+{
+  "currency": "EGP"
+}
+```
+
+**Expected Responses:**
+
+- `201 Created`: Wallet created successfully.
+- `400 Bad Request`: Invalid request or unsupported currency.
 
 ## Testing
 

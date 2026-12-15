@@ -3,7 +3,7 @@ import { createwallet } from "./wallet.service.js";
 
 export const walletcontroller = async(req:Request,res:Response)=>{
      if(!req.body){
-        res.status(400).json({
+        return res.status(400).json({
             message:"reqest body is required"
         })
      }

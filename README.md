@@ -50,12 +50,11 @@ Request body:
 201 Created
 
 {
-  "message": "created wallet successfully",
-  "data": {
+ 
     "id": "f98c97e6-b9c2-4403-9628-2844bc8aa6d4",
     "currency": "EGP",
     "balance": 0
-  }
+  
 }
 
 400 Bad Request, with a consistent body of {"message": "..."}:

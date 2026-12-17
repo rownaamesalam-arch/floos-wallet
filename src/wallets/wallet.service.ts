@@ -1,26 +1,36 @@
-import { randomUUID } from "node:crypto";
 
-type Wallet ={
-    id:string,
-    currency:string,
-    balance:number
-}
+import { pool } from "../config/database.js";
 
-const wallets :Wallet[] =[];
+type Wallet = {
+  id: string;
+  currency: string;
+  balance: number;
+};
 
-export const createwallet = (currency:string) : Wallet=>{
-     const wallet:Wallet={
-        id:randomUUID(),
-        currency,
-        balance:0
-     }
+export const createwallet = async (
+  currency: string
+): Promise<Wallet> => {
+  const result = await pool.query(
+    `INSERT INTO wallets (currency, balance)
+     VALUES ($1, $2)
+     RETURNING id, currency, balance`,
+    [currency, 0]
+  );
 
-     wallets.push(wallet)
+  const wallet = result.rows[0];
 
-     return wallet
-}
+  return {
+    id: wallet.id,
+    currency: wallet.currency,
+    balance: Number(wallet.balance),
+  };
+};
 
-export const getWalletsCount = ()=>
-{
-    return wallets.length
-}
+export const getWalletsCount = async (): Promise<number> => {
+  const result = await pool.query(
+    "SELECT COUNT(*) FROM wallets"
+  );
+
+  return Number(result.rows[0].count);
+};
+

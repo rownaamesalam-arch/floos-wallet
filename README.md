@@ -14,26 +14,43 @@ Wallets are persisted in PostgreSQL instead of memory, so a server restart does 
 
 ## Project Structure
 
-- src/app.ts: configures the Express application, middleware and routes.
-- src/server.ts: starts the HTTP server and listens on port 3000.
-- src/config/database.ts: creates the PostgreSQL connection pool from environment variables.
+- `src/app.ts`: configures the Express application, middleware and routes.
+- `src/server.ts`: starts the HTTP server and listens on port 3000.
+- `src/config/database.ts`: creates the PostgreSQL connection pool from environment variables.
+- `schema.sql`: creates the wallets table in PostgreSQL.
 
 This separation lets automated tests import the application without starting the server.
 
 ## How to Run
 
+Install dependencies:
+
 ```bash
 npm install
-npm run build
 ```
 
-Create the database, then copy `.env.example` to `.env` and fill in `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
+Create the PostgreSQL database:
+
+```sql
+CREATE DATABASE floos_wallet;
+```
+
+Copy `.env.example` to `.env` and fill in `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`.
+
+Run the database schema from the project root before starting the application:
 
 ```bash
+psql -U postgres -d floos_wallet -f schema.sql
+```
+
+Build and start the application:
+
+```bash
+npm run build
 npm start
 ```
 
-The server runs on http://localhost:3000
+The server runs on http://localhost:3000.
 
 ## Health Check
 
@@ -53,7 +70,7 @@ curl http://localhost:3000/health
 
 ### Create Wallet
 
-POST /wallets
+`POST /wallets`
 
 Request body:
 

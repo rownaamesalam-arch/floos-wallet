@@ -17,10 +17,10 @@ describe(" POST /wallets" ,()=>{
 
 describe("POST /wallets" ,()=>{
     it(" should rejected create wallet with invaild currency" ,async()=>{
-          const walletsBefore = getWalletsCount()
+          const walletsBefore =await  getWalletsCount()
         const response = await request(app).post("/wallets").send({currency:"xyz"})
         expect(response.status).toBe(400)
-         const walletsAfter = getWalletsCount()
+         const walletsAfter = await getWalletsCount()
         expect(response.body.message).toBeDefined()
         expect(walletsAfter).toBe(walletsBefore);
     })
